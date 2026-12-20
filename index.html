@@ -1,0 +1,1338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Synergy Manufacturing LLC | Custom Injection Molding</title>
+  <meta name="description" content="Synergy Manufacturing LLC is an ISO 9001:2015 certified custom plastic injection molder and light assembly partner in Piketon, Ohio with six Milacron presses from 123 to 400 US tons.">
+
+  <!-- Google Fonts: Plus Jakarta Sans (clean sans-serif only, no monospace) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'sans-serif'],
+          },
+          colors: {
+            canvas: '#F5F7FA',
+            navy: '#0F203C',
+            slate: '#5D6E7E',
+            crimson: {
+              DEFAULT: '#C1122C',
+              hover: '#A00E24',
+            },
+            hairline: '#E2E8F0',
+          },
+          boxShadow: {
+            card: '0 2px 10px rgba(15, 32, 60, 0.035)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Base app typography and calm surface */
+    html, body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: #F5F7FA;
+      color: #0F203C;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    /* Gentle view transition */
+    .app-view {
+      display: none;
+      animation: fadeIn 0.2s ease-out;
+    }
+    .app-view.active {
+      display: block;
+    }
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(4px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Native iOS-style frosted glass bottom bar */
+    .frosted-bar {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    /* Clean custom range sliders for Press Fit Checker */
+    input[type="range"].app-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 9999px;
+      background: #E2E8F0;
+      outline: none;
+    }
+    input[type="range"].app-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      border: 2px solid #C1122C;
+      box-shadow: 0 2px 6px rgba(15, 32, 60, 0.14);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    input[type="range"].app-slider::-webkit-slider-thumb:active {
+      transform: scale(1.08);
+    }
+    input[type="range"].app-slider::-moz-range-thumb {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      border: 2px solid #C1122C;
+      box-shadow: 0 2px 6px rgba(15, 32, 60, 0.14);
+      cursor: pointer;
+    }
+
+    /* Clean disclosure summary styling */
+    details > summary {
+      list-style: none;
+    }
+    details > summary::-webkit-details-marker {
+      display: none;
+    }
+    details[open] .chevron-icon {
+      transform: rotate(180deg);
+    }
+
+    /* Form feedback states (hidden when empty) */
+    [data-fs-success]:empty,
+    [data-fs-error]:empty {
+      display: none;
+    }
+    .form-feedback {
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      line-height: 1.5;
+      margin-bottom: 16px;
+    }
+    .form-feedback-success {
+      background-color: #ECFDF5;
+      border: 1px solid #A7F3D0;
+      color: #065F46;
+    }
+    .form-feedback-error {
+      background-color: #FEF2F2;
+      border: 1px solid #FECACA;
+      color: #991B1B;
+    }
+    .field-error {
+      display: block;
+      margin-top: 6px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: #C1122C;
+    }
+    [data-fs-field][aria-invalid="true"] {
+      border-color: #C1122C !important;
+      box-shadow: 0 0 0 3px rgba(193, 18, 44, 0.12);
+    }
+    [data-fs-submit-btn]:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    /* Print styling for document preview modal */
+    @media print {
+      body > *:not(#docPreviewModal) {
+        display: none !important;
+      }
+      #docPreviewModal {
+        position: static !important;
+        background: #FFFFFF !important;
+        padding: 0 !important;
+        display: block !important;
+      }
+      #docPreviewModal .no-print {
+        display: none !important;
+      }
+      #docPreviewModal .print-sheet {
+        box-shadow: none !important;
+        border: none !important;
+        max-height: none !important;
+        overflow: visible !important;
+        border-radius: 0 !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-[#F5F7FA] text-[#0F203C] min-h-screen flex flex-col">
+
+  <!-- Minimal Sticky Top Bar -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#E2E8F0]">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+
+      <!-- Official Synergy Brand Logo -->
+      <button type="button" data-tab="home" class="tab-trigger flex items-center text-left focus:outline-none min-h-[44px] py-1" aria-label="Synergy Manufacturing Home">
+        <img
+          src="./Synergy_Logo.jpg"
+          alt="Synergy Manufacturing LLC"
+          class="h-12 sm:h-[52px] w-auto object-contain mix-blend-multiply text-sm font-bold text-[#0F203C]"
+        >
+      </button>
+
+      <!-- Desktop Navigation Tabs (hidden on mobile) -->
+      <nav class="hidden md:flex items-center gap-1" aria-label="Main Navigation">
+        <button type="button" data-tab="home" class="desktop-tab tab-trigger px-3.5 py-2 rounded-xl text-sm font-semibold transition-colors">
+          Home
+        </button>
+        <button type="button" data-tab="presses" class="desktop-tab tab-trigger px-3.5 py-2 rounded-xl text-sm font-semibold transition-colors">
+          Presses
+        </button>
+        <button type="button" data-tab="quality" class="desktop-tab tab-trigger px-3.5 py-2 rounded-xl text-sm font-semibold transition-colors">
+          Quality
+        </button>
+        <button type="button" data-tab="contact" class="desktop-tab tab-trigger px-3.5 py-2 rounded-xl text-sm font-semibold transition-colors">
+          Contact
+        </button>
+      </nav>
+
+      <!-- Right Action Button (anchors to Quote Form) -->
+      <a href="#quote-form-section"
+         class="quote-jump inline-flex items-center justify-center px-4 py-2 min-h-[40px] rounded-xl bg-[#C1122C] hover:bg-[#A00E24] text-white text-sm font-semibold transition-colors">
+        <span class="md:hidden">Quote</span>
+        <span class="hidden md:inline">Request Quote</span>
+      </a>
+
+    </div>
+  </header>
+
+  <!-- Main Centered App Content Column (max-width 720px) -->
+  <main class="flex-1 w-full max-w-[720px] mx-auto px-4 sm:px-6 pt-6 pb-28 md:pb-16">
+
+    <!-- ========================================================= -->
+    <!-- VIEW 1: HOME (OVERVIEW & QUICK DOWNLOADS)                 -->
+    <!-- ========================================================= -->
+    <section id="view-home" class="app-view active space-y-5" aria-label="Home Overview">
+
+      <!-- Clean White Hero Card -->
+      <div class="bg-white rounded-[20px] border border-[#E2E8F0] shadow-card p-6 sm:p-8">
+        <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-[#0F203C] leading-snug">
+          Precision plastic injection molding in Piketon, Ohio.
+        </h1>
+        <p class="mt-3 text-[15px] sm:text-base text-[#5D6E7E] leading-relaxed">
+          Synergy Manufacturing LLC is an ISO 9001:2015 certified custom plastic injection molder and light assembly partner in Pike County. Built on tier-two automotive quality discipline (Honda supply chain), we offer 100% U.S. domestic production and immediate open Q1 press capacity for defense, aerospace, and industrial reshoring.
+        </p>
+
+        <div class="mt-6 flex flex-col sm:flex-row gap-3">
+          <a href="#quote-form-section"
+             class="quote-jump w-full sm:w-auto flex-1 inline-flex items-center justify-center px-5 py-3.5 min-h-[48px] rounded-2xl bg-[#C1122C] hover:bg-[#A00E24] text-white font-semibold text-[15px] transition-colors">
+            Request Quote
+          </a>
+          <button type="button" data-tab="presses"
+                  class="tab-trigger w-full sm:w-auto inline-flex items-center justify-center px-5 py-3.5 min-h-[48px] rounded-2xl bg-[#F5F7FA] hover:bg-[#E2E8F0]/70 text-[#0F203C] font-semibold text-[15px] transition-colors">
+            Explore 6 Presses
+          </button>
+        </div>
+      </div>
+
+      <!-- 2x2 Clean Metric Grid -->
+      <div class="grid grid-cols-2 gap-3.5 sm:gap-4">
+        <div class="bg-white rounded-[20px] border border-[#E2E8F0] shadow-card p-5">
+          <p class="text-xl sm:text-2xl font-bold text-[#0F203C] tracking-tight">6 Milacron</p>
+          <p class="text-xs sm:text-sm text-[#5D6E7E] mt-1 font-medium">Hybrid &amp; All-Electric Presses</p>
+        </div>
+        <div class="bg-white rounded-[20px] border border-[#E2E8F0] shadow-card p-5">
+          <p class="text-xl sm:text-2xl font-bold text-[#0F203C] tracking-tight">123 to 400 US T</p>
+          <p class="text-xs sm:text-sm text-[#5D6E7E] mt-1 font-medium">Clamping Force</p>
+        </div>
+        <div class="bg-white rounded-[20px] border border-[#E2E8F0] shadow-card p-5">
+          <p class="text-xl sm:text-2xl font-bold text-[#0F203C] tracking-tight">303 to 1,162 g</p>
+          <p class="text-xs sm:text-sm text-[#5D6E7E] mt-1 font-medium">Shot Capacity</p>
+        </div>
+        <div class="bg-white rounded-[20px] border border-[#E2E8F0] shadow-card p-5">
+          <p class="text-xl sm:text-2xl font-bold text-[#0F203C] tracking-tight">ISO 9001:2015</p>
+          <p class="text-xs sm:text-sm text-[#5D6E7E] mt-1 font-medium">Cert. No. 4911 (2026 to 2029)</p>
+        </div>
+      </div>
+
+      <!-- Downloadable Documents Card (Home) -->
+      <div class="bg-white rounded-[20px] border border-[#E2E8F0] shadow-card overflow-hidden">
+        <div class="px-5 sm:px-6 pt-5 pb-3">
+          <h2 class="text-sm font-semibold text-[#5D6E7E]">Documents &amp; Credentials</h2>
+        </div>
+
+        <div class="divide-y divide-[#E2E8F0]">
+          <!-- Capability Statement PDF -->
+          <div class="px-5 sm:px-6 py-4 flex items-center justify-between gap-4">
+            <div class="min-w-0">
+              <h3 class="text-[15px] font-semibold text-[#0F203C]">Capability Statement</h3>
+              <p class="text-sm text-[#5D6E7E] mt-0.5">Fleet specs, NAICS 326199, and corporate overview (PDF)</p>
+            </div>
+            <a href="./Synergy%20Manufacturing%20Capability%20Statement.pdf"
+               download="Synergy Manufacturing Capability Statement.pdf"
+               data-doc-type="capability"
+               class="doc-download-link shrink-0 inline-flex items-center justify-center px-4 py-2.5 min-h-[42px] rounded-xl bg-[#F5F7FA] hover:bg-[#E2E8F0]/70 text-[#0F203C] text-sm font-semibold transition-colors">
+              Download
+            </a>
+          </div>
+
+          <!-- ISO 9001:2015 Certificate PDF -->
+          <div class="px-5 sm:px-6 py-4 flex items-center justify-between gap-4">
+            <div class="min-w-0">
+              <h3 class="text-[15px] font-semibold text-[#0F203C]">ISO 9001:2015 Certificate</h3>
+              <p class="text-sm text-[#5D6E7E] mt-0.5">EAGLE Registrations Inc. Cert. No. 4911, valid through Feb 11, 2029</p>
+            </div>
+            <a href="./4911%20Synergy%20Manufacturing%20LLC%20QMS%20recert%202026-2029.pdf"
+               download="4911 Synergy Manufacturing LLC QMS recert 2026-2029.pdf"
+               data-doc-type="iso"
+               class="doc-download-link shrink-0 inline-flex items-center justify-center px-4 py-2.5 min-h-[42px] rounded-xl bg-[#F5F7FA] hover:bg-[#E2E8F0]/70 text-[#0F203C] text-sm font-semibold transition-colors">
+              Download
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Key Differentiators List Card -->
+      <div class="bg-white rounded-[20px] border border-[#E2E8F0] shadow-card overflow-hidden">
+        <div class="px-5 sm:px-6 pt-5 pb-3">
+          <h2 class="text-sm font-semibold text-[#5D6E7E]">Why Buyers Choose Synergy</h2>
+        </div>
+
+        <div class="divide-y divide-[#E2E8F0]">
+          <div class="px-5 sm:px-6 py-4">
+            <h3 class="text-[15px] font-semibold text-[#0F203C]">Immediate Open Q1 Capacity</h3>
+            <p class="text-sm text-[#5D6E7E] mt-1 leading-relaxed">
+              Available machine hours across 123 to 400 US ton presses to accelerate domestic production schedules without overseas lead times.
+            </p>
+          </div>
+          <div class="px-5 sm:px-6 py-4">
+            <h3 class="text-[15px] font-semibold text-[#0F203C]">Modern Milacron Fleet &amp; Robotics</h3>
+            <p class="text-sm text-[#5D6E7E] mt-1 leading-relaxed">
+              Includes 2021 to 2022 Q-Series presses and all-electric RoboShot machines, with 5 of 6 presses equipped with robotic take-out systems.
+            </p>
+          </div>
+          <div class="px-5 sm:px-6 py-4">
+            <h3 class="text-[15px] font-semibold text-[#0F203C]">Strategic Southern Ohio Location</h3>
+            <p class="text-sm text-[#5D6E7E] mt-1 leading-relaxed">
+              Located on US Highway 23 in Piketon, Ohio, supported by WOSB strategic partner Meg and Greg Group LLC for federal contracting coordination.
+            </p>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- VIEW 2: PRESSES (MILACRON FLEET & LIVE FIT CHECKER)       -->
+    <!-- ========================================================= -->
+    <section id="view-presses" class="app-view space-y-5" aria-label="Press Fleet and Fit Check">
+
+      <!-- Page Header -->
+      <div class="px-1">
+        <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-[#0F203C]">Milacron Press Fleet</h1>
+        <p class="mt-1.5 text-[15px] text-[#5D6E7E] leading-relaxed">
+          Six domestic presses in Piketon, Ohio. Filter by your minimum clamping force or shot weight to see matching machines.
+        </p>
+      </div>
+
+      <!-- Calm Interactive Fit Checker Card -->
+      <div class="bg-white rounded-[20px] border border-[#E2E8F0] shadow-card p-5 sm:p-6 space-y-6">
+        <div class="flex items-center justify-between">
+          <h2 class="text-sm font-semibold text-[#0F203C]">Filter by Part Requirements</h2>
+          <button type="button" id="resetFitBtn"
+                  class="hidden text-sm font-semibold text-[#C1122C] hover:text-[#A00E24] transition-colors min-h-[32px] px-2">
+            Reset
+          </button>
+        </div>
+
+        <!-- Slider 1: Min Clamping Force (123 to 400 US tons) -->
+        <div>
+          <div class="flex items-center justify-between mb-2.5">
+            <label for="tonnageSlider" class="text-sm font-medium text-[#5D6E7E]">Min Clamping Force</label>
+            <span id="tonnageValue" class="text-sm font-semibold text-[#0F203C]">123 US tons (All)</span>
+          </div>
+          <input type="range" id="tonnageSlider" min="123" max="400" step="1" value="123" class="app-slider" aria-label="Minimum Clamping Force in US Tons">
+          <div class="flex justify-between text-xs text-[#5D6E7E] mt-1.5">
+            <span>123 US tons</span>
+            <span>400 US tons</span>
+          </div>
+        </div>
+
+        <!-- Slider 2: Min Shot Weight (0 to 1162 g) -->
+        <div>
+          <div class="flex items-center justify-between mb-2.5">
+            <label for="shotSlider" class="text-sm font-medium text-[#5D6E7E]">Min Shot Weight</label>
+            <span id="shotValue" class="text-sm font-semibold text-[#0F203C]">0 g (Any)</span>
+          </div>
+          <input type="range" id="shotSlider" min="0" max="1162" step="10" value="0" class="app-slider" aria-label="Minimum Shot Weight in Grams">
+          <div class="flex justify-between text-xs text-[#5D6E7E] mt-1.5">
+            <span>0 g</span>
+            <span>1,162 g</span>
+          </div>
+        </div>
+
+        <!-- Simple Match Count Line -->
+        <p id="matchCountText" class="text-sm font-medium text-[#5D6E7E] pt-3 border-t border-[#E2E8F0]">
+          Showing all 6 presses. Adjust sliders to filter by your part specs.
+        </p>
+      </div>
+
+      <!-- Vertical Stack of 6 Exact Milacron Press Cards -->
+      <div id="pressList" class="space-y-3.5">
+
+        <!-- Machine 125-1 -->
+        <div class="press-card bg-white rounded-[20px] border border-[#E2E8F0] shadow-card p-5 transition-all duration-200" data-tonnage="123" data-shot="303">
+          <div class="flex items-start justify-between gap-4">
+            <div>
+              <h3 class="text-base font-bold text-[#0F203C]">Machine 125-1 · Milacron Q-125 (2021)</h3>
+              <p class="text-sm text-[#5D6E7E] mt-1">Shot: 303 g · Take-Out: Robot</p>
+            </div>
+            <div class="text-right shrink-0">
+              <p class="text-base font-bold text-[#0F203C]">123 US Tons</p>
+              <p class="text-xs text-[#5D6E7E]">111.6 Metric</p>
+            </div>
+          </div>
+
+          <div class="mt-4 pt-3 border-t border-[#E2E8F0] flex flex-wrap items-center justify-between gap-3">
+            <details class="flex-1 min-w-[200px]">
+              <summary class="inline-flex items-center gap-1.5 text-sm font-semibold text-[#5D6E7E] hover:text-[#0F203C] cursor-pointer select-none py-1">
+                <span>Mold &amp; platen specs</span>
+                <svg class="chevron-icon w-4 h-4 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+                </svg>
+              </summary>
+              <div class="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 text-xs text-[#5D6E7E] bg-[#F5F7FA] rounded-xl p-3.5">
+                <div><span class="font-semibold text-[#0F203C]">Tie Bar:</span> 18.9 x 17.1 in</div>
+                <div><span class="font-semibold text-[#0F203C]">Platen:</span> 27.2 x 25.4 in</div>
+                <div><span class="font-semibold text-[#0F203C]">Daylight:</span> 35.4 in</div>
+                <div><span class="font-semibold text-[#0F203C]">Mold Thick.:</span> 5.9 to 20.5 in</div>
+              </div>
+            </details>
+
+            <a href="#quote-form-section"
+               data-press-option="125 US Ton (Milacron Q-125, up to 303 g)"
+               class="quote-jump text-sm font-semibold text-[#C1122C] hover:text-[#A00E24] py-1 transition-colors">
+              Quote this press
+            </a>
+          </div>
+        </div>
+
+        <!-- Machine 125-2 -->
+        <div class="press-card bg-white rounded-[20px] border border-[#E2E8F0] shadow-card p-5 transition-all duration-200" data-tonnage="123" data-shot="303">
+          <div class="flex items-start justify-between gap-4">
+            <div>
+              <h3 class="text-base font-bold text-[#0F203C]">Machine 125-2 · Milacron Q-125 (2021)</h3>
+              <p class="text-sm text-[#5D6E7E] mt-1">Shot: 303 g · Take-Out: Drop / Pit SP</p>
+            </div>
+            <div class="text-right shrink-0">
+              <p class="text-base font-bold text-[#0F203C]">123 US Tons</p>
+              <p class="text-xs text-[#5D6E7E]">111.6 Metric</p>
+            </div>
+          </div>
+
+          <div class="mt-4 pt-3 border-t border-[#E2E8F0] flex flex-wrap items-center justify-between gap-3">
+            <details class="flex-1 min-w-[200px]">
+              <summary class="inline-flex items-center gap-1.5 text-sm font-semibold text-[#5D6E7E] hover:text-[#0F203C] cursor-pointer select-none py-1">
+                <span>Mold &amp; platen specs</span>
+                <svg class="chevron-icon w-4 h-4 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+                </svg>
+              </summary>
+              <div class="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 text-xs text-[#5D6E7E] bg-[#F5F7FA] rounded-xl p-3.5">
+                <div><span class="font-semibold text-[#0F203C]">Tie Bar:</span> 18.9 x 17.1 in</div>
+                <div><span class="font-semibold text-[#0F203C]">Platen:</span> 27.2 x 25.4 in</div>
+                <div><span class="font-semibold text-[#0F203C]">Daylight:</span> 35.4 in</div>
+                <div><span class="font-semibold text-[#0F203C]">Mold Thick.:</span> 5.9 to 20.5 in</div>
+              </div>
+            </details>
+
+            <a href="#quote-form-section"
+               data-press-option="125 US Ton (Milacron Q-125, up to 303 g)"
+               class="quote-jump text-sm font-semibold text-[#C1122C] hover:text-[#A00E24] py-1 transition-colors">
+              Quote this press
+            </a>
+          </div>
+        </div>
+
+        <!-- Machine 165-3 -->
+        <div class="press-card bg-white rounded-[20px] border border-[#E2E8F0] shadow-card p-5 transition-all duration-200" data-tonnage="165" data-shot="416">
+          <div class="flex items-start justify-between gap-4">
+            <div>
+              <h3 class="text-base font-bold text-[#0F203C]">Machine 165-3 · Milacron RoboShot All-Electric (2014)</h3>
+              <p class="text-sm text-[#5D6E7E] mt-1">Shot: 416 g · Take-Out: Robot</p>
+            </div>
+            <div class="text-right shrink-0">
+              <p class="text-base font-bold text-[#0F203C]">165 US Tons</p>
+              <p class="text-xs text-[#5D6E7E]">150.0 Metric</p>
+            </div>
+          </div>
+
+          <div class="mt-4 pt-3 border-t border-[#E2E8F0] flex flex-wrap items-center justify-between gap-3">
+            <details class="flex-1 min-w-[200px]">
+              <summary class="inline-flex items-center gap-1.5 text-sm font-semibold text-[#5D6E7E] hover:text-[#0F203C] cursor-pointer select-none py-1">
+                <span>Mold &amp; platen specs</span>
+                <svg class="chevron-icon w-4 h-4 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+                </svg>
+              </summary>
+              <div class="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 text-xs text-[#5D6E7E] bg-[#F5F7FA] rounded-xl p-3.5">
+                <div><span class="font-semibold text-[#0F203C]">Tie Bar:</span> 22.0 x 20.1 in</div>
+                <div><span class="font-semibold text-[#0F203C]">Platen:</span> 31.5 x 29.5 in</div>
+                <div><span class="font-semibold text-[#0F203C]">Daylight:</span> 39.96 in</div>
+                <div><span class="font-semibold text-[#0F203C]">Mold Thick.:</span> 10.83 to 22.64 in</div>
+              </div>
+            </details>
+
+            <a href="#quote-form-section"
+               data-press-option="165 US Ton (Milacron RoboShot, up to 416 g)"
+               class="quote-jump text-sm font-semibold text-[#C1122C] hover:text-[#A00E24] py-1 transition-colors">
+              Quote this press
+            </a>
+          </div>
+        </div>
+
+        <!-- Machine 330-1 -->
+        <div class="press-card bg-white rounded-[20px] border border-[#E2E8F0] shadow-card p-5 transition-all duration-200" data-tonnage="330" data-shot="890">
+          <div class="flex items-start justify-between gap-4">
+            <div>
+              <h3 class="text-base font-bold text-[#0F203C]">Machine 330-1 · Milacron RoboShot All-Electric (2013)</h3>
+              <p class="text-sm text-[#5D6E7E] mt-1">Shot: 890 g · Take-Out: Robot</p>
+            </div>
+            <div class="text-right shrink-0">
+              <p class="text-base font-bold text-[#0F203C]">330 US Tons</p>
+              <p class="text-xs text-[#5D6E7E]">300.0 Metric</p>
+            </div>
+          </div>
+
+          <div class="mt-4 pt-3 border-t border-[#E2E8F0] flex flex-wrap items-center justify-between gap-3">
+            <details class="flex-1 min-w-[200px]">
+              <summary class="inline-flex items-center gap-1.5 text-sm font-semibold text-[#5D6E7E] hover:text-[#0F203C] cursor-pointer select-none py-1">
+                <span>Mold &amp; platen specs</span>
+                <svg class="chevron-icon w-4 h-4 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+                </svg>
+              </summary>
+              <div class="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 text-xs text-[#5D6E7E] bg-[#F5F7FA] rounded-xl p-3.5">
+                <div><span class="font-semibold text-[#0F203C]">Tie Bar:</span> 31.9 x 28.0 in</div>
+                <div><span class="font-semibold text-[#0F203C]">Platen:</span> 44.5 x 40.6 in</div>
+                <div><span class="font-semibold text-[#0F203C]">Daylight:</span> 49.21 in</div>
+                <div><span class="font-semibold text-[#0F203C]">Mold Thick.:</span> 11.8 to 25.6 in</div>
+              </div>
+            </details>
+
+            <a href="#quote-form-section"
+               data-press-option="330 US Ton (Milacron RoboShot, up to 890 g)"
+               class="quote-jump text-sm font-semibold text-[#C1122C] hover:text-[#A00E24] py-1 transition-colors">
+              Quote this press
+            </a>
+          </div>
+        </div>
+
+        <!-- Machine 330-2 -->
+        <div class="press-card bg-white rounded-[20px] border border-[#E2E8F0] shadow-card p-5 transition-all duration-200" data-tonnage="330" data-shot="890">
+          <div class="flex items-start justify-between gap-4">
+            <div>
+              <h3 class="text-base font-bold text-[#0F203C]">Machine 330-2 · Milacron RoboShot All-Electric (2016)</h3>
+              <p class="text-sm text-[#5D6E7E] mt-1">Shot: 890 g · Take-Out: Robot</p>
+            </div>
+            <div class="text-right shrink-0">
+              <p class="text-base font-bold text-[#0F203C]">330 US Tons</p>
+              <p class="text-xs text-[#5D6E7E]">300.0 Metric</p>
+            </div>
+          </div>
+
+          <div class="mt-4 pt-3 border-t border-[#E2E8F0] flex flex-wrap items-center justify-between gap-3">
+            <details class="flex-1 min-w-[200px]">
+              <summary class="inline-flex items-center gap-1.5 text-sm font-semibold text-[#5D6E7E] hover:text-[#0F203C] cursor-pointer select-none py-1">
+                <span>Mold &amp; platen specs</span>
+                <svg class="chevron-icon w-4 h-4 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+                </svg>
+              </summary>
+              <div class="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 text-xs text-[#5D6E7E] bg-[#F5F7FA] rounded-xl p-3.5">
+                <div><span class="font-semibold text-[#0F203C]">Tie Bar:</span> 31.9 x 28.0 in</div>
+                <div><span class="font-semibold text-[#0F203C]">Platen:</span> 44.5 x 40.6 in</div>
+                <div><span class="font-semibold text-[#0F203C]">Daylight:</span> 49.21 in</div>
+                <div><span class="font-semibold text-[#0F203C]">Mold Thick.:</span> 11.8 to 25.6 in</div>
+              </div>
+            </details>
+
+            <a href="#quote-form-section"
+               data-press-option="330 US Ton (Milacron RoboShot, up to 890 g)"
+               class="quote-jump text-sm font-semibold text-[#C1122C] hover:text-[#A00E24] py-1 transition-colors">
+              Quote this press
+            </a>
+          </div>
+        </div>
+
+        <!-- Machine 400 -->
+        <div class="press-card bg-white rounded-[20px] border border-[#E2E8F0] shadow-card p-5 transition-all duration-200" data-tonnage="400" data-shot="1162">
+          <div class="flex items-start justify-between gap-4">
+            <div>
+              <h3 class="text-base font-bold text-[#0F203C]">Machine 400 · Milacron Q-400 (2022)</h3>
+              <p class="text-sm text-[#5D6E7E] mt-1">Shot: 1,162 g · Take-Out: Robot</p>
+            </div>
+            <div class="text-right shrink-0">
+              <p class="text-base font-bold text-[#0F203C]">400 US Tons</p>
+              <p class="text-xs text-[#5D6E7E]">363.0 Metric</p>
+            </div>
+          </div>
+
+          <div class="mt-4 pt-3 border-t border-[#E2E8F0] flex flex-wrap items-center justify-between gap-3">
+            <details class="flex-1 min-w-[200px]">
+              <summary class="inline-flex items-center gap-1.5 text-sm font-semibold text-[#5D6E7E] hover:text-[#0F203C] cursor-pointer select-none py-1">
+                <span>Mold &amp; platen specs</span>
+                <svg class="chevron-icon w-4 h-4 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+                </svg>
+              </summary>
+              <div class="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 text-xs text-[#5D6E7E] bg-[#F5F7FA] rounded-xl p-3.5">
+                <div><span class="font-semibold text-[#0F203C]">Tie Bar:</span> 31.88 x 28.5 in</div>
+                <div><span class="font-semibold text-[#0F203C]">Platen:</span> 44.0 x 40.7 in</div>
+                <div><span class="font-semibold text-[#0F203C]">Daylight:</span> 59.8 in</div>
+                <div><span class="font-semibold text-[#0F203C]">Mold Thick.:</span> 11.8 to 31.5 in</div>
+              </div>
+            </details>
+
+            <a href="#quote-form-section"
+               data-press-option="400 US Ton (Milacron Q-400, up to 1,162 g)"
+               class="quote-jump text-sm font-semibold text-[#C1122C] hover:text-[#A00E24] py-1 transition-colors">
+              Quote this press
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Standard Fleet Tooling Interface Card -->
+      <div class="bg-white rounded-[20px] border border-[#E2E8F0] shadow-card overflow-hidden">
+        <div class="px-5 sm:px-6 pt-5 pb-3">
+          <h2 class="text-sm font-semibold text-[#5D6E7E]">Standard Fleet Tooling Interface</h2>
+        </div>
+        <div class="divide-y divide-[#E2E8F0] text-sm">
+          <div class="px-5 sm:px-6 py-3.5 flex flex-col sm:flex-row sm:justify-between gap-1">
+            <span class="font-semibold text-[#0F203C]">Locating Ring</span>
+            <span class="text-[#5D6E7E]">4.0 in across all presses</span>
+          </div>
+          <div class="px-5 sm:px-6 py-3.5 flex flex-col sm:flex-row sm:justify-between gap-1">
+            <span class="font-semibold text-[#0F203C]">Nozzle Radius &amp; Penetration</span>
+            <span class="text-[#5D6E7E]">0.5 in radius · 4.0 in penetration</span>
+          </div>
+          <div class="px-5 sm:px-6 py-3.5 flex flex-col sm:flex-row sm:justify-between gap-1">
+            <span class="font-semibold text-[#0F203C]">Nozzle Orifice</span>
+            <span class="text-[#5D6E7E]">3/32 to 9/32 in (125T to 165T) · 5/32 to 9/32 in (330T to 400T)</span>
+          </div>
+          <div class="px-5 sm:px-6 py-3.5 flex flex-col sm:flex-row sm:justify-between gap-1">
+            <span class="font-semibold text-[#0F203C]">Max Ejector Stroke</span>
+            <span class="text-[#5D6E7E]">5.9 in (125T), 5.91 in (165T), 7.87 in (330T), 9.8 in (400T)</span>
+          </div>
+          <div class="px-5 sm:px-6 py-3.5 flex flex-col sm:flex-row sm:justify-between gap-1">
+            <span class="font-semibold text-[#0F203C]">KO Spacing</span>
+            <span class="text-[#5D6E7E]">3.5 in H&amp;V (all presses) and 4 x 16 in H&amp;V (165T to 400T)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Primary CTA -->
+      <div class="pt-1">
+        <a href="#quote-form-section"
+           class="quote-jump w-full inline-flex items-center justify-center px-5 py-4 min-h-[52px] rounded-2xl bg-[#C1122C] hover:bg-[#A00E24] text-white font-semibold text-[15px] transition-colors">
+          Request Quote for Your Part
+        </a>
+      </div>
+
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- VIEW 3: QUALITY (ISO 9001:2015, CAPABILITIES & DOCS)      -->
+    <!-- ========================================================= -->
+    <section id="view-quality" class="app-view space-y-5" aria-label="Quality and Capabilities">
+
+      <!-- Page Header -->
+      <div class="px-1">
+        <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-[#0F203C]">Quality &amp; Capabilities</h1>
+        <p class="mt-1.5 text-[15px] text-[#5D6E7E] leading-relaxed">
+          Independently audited ISO 9001:2015 quality management backed by tier-two automotive production discipline.
+        </p>
+      </div>
+
+      <!-- ISO 9001:2015 Certification Details Card -->
+      <div class="bg-white rounded-[20px] border border-[#E2E8F0] shadow-card overflow-hidden">
+        <div class="px-5 sm:px-6 pt-5 pb-3">
+          <h2 class="text-sm font-semibold text-[#5D6E7E]">ISO 9001:2015 Registration</h2>
+        </div>
+        <div class="divide-y divide-[#E2E8F0] text-sm">
+          <div class="px-5 sm:px-6 py-3.5 flex flex-col sm:flex-row sm:justify-between gap-1">
+            <span class="font-semibold text-[#0F203C]">Registrar</span>
+            <span class="text-[#5D6E7E]">EAGLE Registrations Inc. (ANAB Accredited)</span>
+          </div>
+          <div class="px-5 sm:px-6 py-3.5 flex flex-col sm:flex-row sm:justify-between gap-1">
+            <span class="font-semibold text-[#0F203C]">Certificate Number</span>
+            <span class="text-[#5D6E7E]">4911 (Recertified January 19, 2026)</span>
+          </div>
+          <div class="px-5 sm:px-6 py-3.5 flex flex-col sm:flex-row sm:justify-between gap-1">
+            <span class="font-semibold text-[#0F203C]">Validity Period</span>
+            <span class="text-[#5D6E7E]">February 12, 2026 through February 11, 2029</span>
+          </div>
+          <div class="px-5 sm:px-6 py-3.5 flex flex-col sm:flex-row sm:justify-between gap-1">
+            <span class="font-semibold text-[#0F203C]">Certified Scope</span>
+            <span class="text-[#5D6E7E]">Plastic Injection Molding and Light Assembly</span>
+          </div>
+          <div class="px-5 sm:px-6 py-3.5 flex flex-col sm:flex-row sm:justify-between gap-1">
+            <span class="font-semibold text-[#0F203C]">Primary NAICS</span>
+            <span class="text-[#5D6E7E]">326199 (All Other Plastics Product Manufacturing)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Core Competencies Card -->
+      <div class="bg-white rounded-[20px] border border-[#E2E8F0] shadow-card overflow-hidden">
+        <div class="px-5 sm:px-6 pt-5 pb-3">
+          <h2 class="text-sm font-semibold text-[#5D6E7E]">Core Competencies</h2>
+        </div>
+        <div class="divide-y divide-[#E2E8F0]">
+          <div class="px-5 sm:px-6 py-4">
+            <h3 class="text-[15px] font-semibold text-[#0F203C]">Custom Plastic Injection Molding</h3>
+            <p class="text-sm text-[#5D6E7E] mt-1 leading-relaxed">
+              Precision molding from 123 to 400 US tons with shot capacities ranging from 303 g to 1,162 g.
+            </p>
+          </div>
+          <div class="px-5 sm:px-6 py-4">
+            <h3 class="text-[15px] font-semibold text-[#0F203C]">Light Assembly &amp; Post-Molding Operations</h3>
+            <p class="text-sm text-[#5D6E7E] mt-1 leading-relaxed">
+              Secondary assembly, kitting, and quality verification integrated directly into production cells.
+            </p>
+          </div>
+          <div class="px-5 sm:px-6 py-4">
+            <h3 class="text-[15px] font-semibold text-[#0F203C]">Automated Robotic Part Handling</h3>
+            <p class="text-sm text-[#5D6E7E] mt-1 leading-relaxed">
+              Five of six presses equipped with robotic take-out systems for repeatable cycle times and consistent part quality.
+            </p>
+          </div>
+          <div class="px-5 sm:px-6 py-4">
+            <h3 class="text-[15px] font-semibold text-[#0F203C]">Automotive &amp; Defense Readiness</h3>
+            <p class="text-sm text-[#5D6E7E] mt-1 leading-relaxed">
+              Proven tier-two automotive quality discipline (Honda supply chain) positioned to support domestic defense and aerospace reshoring.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Downloadable Documents Card (Quality) -->
+      <div class="bg-white rounded-[20px] border border-[#E2E8F0] shadow-card overflow-hidden">
+        <div class="px-5 sm:px-6 pt-5 pb-3">
+          <h2 class="text-sm font-semibold text-[#5D6E7E]">Downloadable Documents</h2>
+        </div>
+
+        <div class="divide-y divide-[#E2E8F0]">
+          <div class="px-5 sm:px-6 py-4 flex items-center justify-between gap-4">
+            <div class="min-w-0">
+              <h3 class="text-[15px] font-semibold text-[#0F203C]">Capability Statement (PDF)</h3>
+              <p class="text-sm text-[#5D6E7E] mt-0.5">2-page overview with complete machine table and registration data</p>
+            </div>
+            <a href="./Synergy%20Manufacturing%20Capability%20Statement.pdf"
+               download="Synergy Manufacturing Capability Statement.pdf"
+               data-doc-type="capability"
+               class="doc-download-link shrink-0 inline-flex items-center justify-center px-4 py-2.5 min-h-[42px] rounded-xl bg-[#F5F7FA] hover:bg-[#E2E8F0]/70 text-[#0F203C] text-sm font-semibold transition-colors">
+              Download
+            </a>
+          </div>
+
+          <div class="px-5 sm:px-6 py-4 flex items-center justify-between gap-4">
+            <div class="min-w-0">
+              <h3 class="text-[15px] font-semibold text-[#0F203C]">ISO 9001:2015 Certificate (PDF)</h3>
+              <p class="text-sm text-[#5D6E7E] mt-0.5">EAGLE Registrations Inc. Certificate No. 4911</p>
+            </div>
+            <a href="./4911%20Synergy%20Manufacturing%20LLC%20QMS%20recert%202026-2029.pdf"
+               download="4911 Synergy Manufacturing LLC QMS recert 2026-2029.pdf"
+               data-doc-type="iso"
+               class="doc-download-link shrink-0 inline-flex items-center justify-center px-4 py-2.5 min-h-[42px] rounded-xl bg-[#F5F7FA] hover:bg-[#E2E8F0]/70 text-[#0F203C] text-sm font-semibold transition-colors">
+              Download
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Clean CTA Card -->
+      <div class="bg-white rounded-[20px] border border-[#E2E8F0] shadow-card p-6">
+        <h2 class="text-base font-bold text-[#0F203C]">Ready to review your part or tooling transfer?</h2>
+        <p class="text-sm text-[#5D6E7E] mt-1.5 leading-relaxed">
+          Send us your resin requirements, shot weight, or annual volume and our team will respond directly.
+        </p>
+        <div class="mt-4">
+          <a href="#quote-form-section"
+             class="quote-jump w-full inline-flex items-center justify-center px-5 py-3.5 min-h-[48px] rounded-2xl bg-[#C1122C] hover:bg-[#A00E24] text-white font-semibold text-[15px] transition-colors">
+            Request Quote
+          </a>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- VIEW 4: CONTACT (IN-APP QUOTE FORM & DIRECT CONTACTS)     -->
+    <!-- ========================================================= -->
+    <section id="view-contact" class="app-view space-y-5" aria-label="Contact and Quote Request">
+
+      <!-- Page Header -->
+      <div class="px-1">
+        <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-[#0F203C]">Request a Quote</h1>
+        <p class="mt-1.5 text-[15px] text-[#5D6E7E] leading-relaxed">
+          Share your project details below for Q1 press availability, feasibility reviews, or tooling transfers.
+        </p>
+      </div>
+
+      <!-- Primary In-App Quote Request Form Card -->
+      <div id="quote-form-section" class="bg-white rounded-[20px] border border-[#E2E8F0] shadow-card p-6 sm:p-7 scroll-mt-20">
+        <div data-fs-success class="form-feedback form-feedback-success" role="status" aria-live="polite"></div>
+        <div data-fs-error class="form-feedback form-feedback-error" role="alert"></div>
+
+        <form id="quote-form" action="https://formspree.io/f/xdezzboz" method="POST" class="space-y-4" novalidate>
+          <input type="hidden" name="_subject" value="Synergy Manufacturing Quote Request">
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- Full Name -->
+            <div>
+              <label for="quote-name" class="block text-sm font-semibold text-[#0F203C] mb-1.5">
+                Full Name <span class="text-[#C1122C]">*</span>
+              </label>
+              <input type="text" id="quote-name" name="name" required autocomplete="name" data-fs-field
+                     placeholder="Jane Smith"
+                     class="w-full px-4 py-3 rounded-xl border border-[#E2E8F0] bg-[#F5F7FA]/50 text-[15px] text-[#0F203C] placeholder-[#5D6E7E]/70 focus:outline-none focus:bg-white focus:border-[#0F203C] transition-colors">
+              <span class="field-error" data-fs-error="name"></span>
+            </div>
+
+            <!-- Work Email -->
+            <div>
+              <label for="quote-email" class="block text-sm font-semibold text-[#0F203C] mb-1.5">
+                Work Email <span class="text-[#C1122C]">*</span>
+              </label>
+              <input type="email" id="quote-email" name="email" required autocomplete="email" data-fs-field
+                     placeholder="jane@company.com"
+                     class="w-full px-4 py-3 rounded-xl border border-[#E2E8F0] bg-[#F5F7FA]/50 text-[15px] text-[#0F203C] placeholder-[#5D6E7E]/70 focus:outline-none focus:bg-white focus:border-[#0F203C] transition-colors">
+              <span class="field-error" data-fs-error="email"></span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- Company / Organization -->
+            <div>
+              <label for="quote-company" class="block text-sm font-semibold text-[#0F203C] mb-1.5">
+                Company / Organization
+              </label>
+              <input type="text" id="quote-company" name="company" autocomplete="organization" data-fs-field
+                     placeholder="Company name"
+                     class="w-full px-4 py-3 rounded-xl border border-[#E2E8F0] bg-[#F5F7FA]/50 text-[15px] text-[#0F203C] placeholder-[#5D6E7E]/70 focus:outline-none focus:bg-white focus:border-[#0F203C] transition-colors">
+              <span class="field-error" data-fs-error="company"></span>
+            </div>
+
+            <!-- Phone Number -->
+            <div>
+              <label for="quote-phone" class="block text-sm font-semibold text-[#0F203C] mb-1.5">
+                Phone Number
+              </label>
+              <input type="tel" id="quote-phone" name="phone" autocomplete="tel" data-fs-field
+                     placeholder="(555) 123-4567"
+                     class="w-full px-4 py-3 rounded-xl border border-[#E2E8F0] bg-[#F5F7FA]/50 text-[15px] text-[#0F203C] placeholder-[#5D6E7E]/70 focus:outline-none focus:bg-white focus:border-[#0F203C] transition-colors">
+              <span class="field-error" data-fs-error="phone"></span>
+            </div>
+          </div>
+
+          <!-- Press Capacity / Service Needed -->
+          <div>
+            <label for="quote-press-capacity" class="block text-sm font-semibold text-[#0F203C] mb-1.5">
+              Press Capacity / Service Needed
+            </label>
+            <select id="quote-press-capacity" name="press_capacity" data-fs-field
+                    class="w-full px-4 py-3 rounded-xl border border-[#E2E8F0] bg-[#F5F7FA]/50 text-[15px] text-[#0F203C] focus:outline-none focus:bg-white focus:border-[#0F203C] transition-colors">
+              <option value="Not sure yet (feasibility review)">Not sure yet (feasibility review)</option>
+              <option value="125 US Ton (Milacron Q-125, up to 303 g)">125 US Ton (Milacron Q-125, up to 303 g)</option>
+              <option value="165 US Ton (Milacron RoboShot, up to 416 g)">165 US Ton (Milacron RoboShot, up to 416 g)</option>
+              <option value="330 US Ton (Milacron RoboShot, up to 890 g)">330 US Ton (Milacron RoboShot, up to 890 g)</option>
+              <option value="400 US Ton (Milacron Q-400, up to 1,162 g)">400 US Ton (Milacron Q-400, up to 1,162 g)</option>
+              <option value="Light Assembly &amp; Kitting">Light Assembly &amp; Kitting</option>
+            </select>
+            <span class="field-error" data-fs-error="press_capacity"></span>
+          </div>
+
+          <!-- Project Details -->
+          <div>
+            <label for="quote-message" class="block text-sm font-semibold text-[#0F203C] mb-1.5">
+              Project Details <span class="text-[#C1122C]">*</span>
+            </label>
+            <textarea id="quote-message" name="message" rows="4" required data-fs-field
+                      placeholder="Share resin type, estimated shot weight, tooling status, annual volume, or target delivery schedule."
+                      class="w-full px-4 py-3 rounded-xl border border-[#E2E8F0] bg-[#F5F7FA]/50 text-[15px] text-[#0F203C] placeholder-[#5D6E7E]/70 focus:outline-none focus:bg-white focus:border-[#0F203C] transition-colors resize-y"></textarea>
+            <span class="field-error" data-fs-error="message"></span>
+          </div>
+
+          <!-- Submit Button -->
+          <div class="pt-1">
+            <button type="submit" data-fs-submit-btn
+                    class="w-full inline-flex items-center justify-center px-5 py-4 min-h-[52px] rounded-2xl bg-[#C1122C] hover:bg-[#A00E24] text-white font-semibold text-[15px] transition-colors">
+              Send Quote Request
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Direct Facility & Leadership Contact Card -->
+      <div class="bg-white rounded-[20px] border border-[#E2E8F0] shadow-card overflow-hidden">
+        <div class="px-5 sm:px-6 pt-5 pb-3">
+          <h2 class="text-sm font-semibold text-[#5D6E7E]">Facility &amp; Direct Contacts</h2>
+        </div>
+
+        <div class="divide-y divide-[#E2E8F0] text-sm">
+          <div class="px-5 sm:px-6 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
+            <span class="font-semibold text-[#0F203C]">Facility Address</span>
+            <span class="text-[#5D6E7E]">4243 US Highway 23, Piketon, OH 45661</span>
+          </div>
+          <div class="px-5 sm:px-6 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
+            <span class="font-semibold text-[#0F203C]">Phone</span>
+            <a href="tel:7402534634" class="font-semibold text-[#C1122C] hover:text-[#A00E24] transition-colors">
+              (740) 253-4634
+            </a>
+          </div>
+          <div class="px-5 sm:px-6 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
+            <span class="font-semibold text-[#0F203C]">Facility Leadership</span>
+            <span class="text-[#5D6E7E]">Traci (Owner) &amp; Rob (Vice President)</span>
+          </div>
+          <div class="px-5 sm:px-6 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
+            <span class="font-semibold text-[#0F203C]">Strategic WOSB Partner</span>
+            <span class="text-[#5D6E7E] sm:text-right">Meg and Greg Group LLC (Megan French, CEO)<br class="hidden sm:inline"> CAGE: 23WQ7 · UEI: NHRHWGBQ2MV3</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Direct Email & One-Tap Copy Card -->
+      <div class="bg-white rounded-[20px] border border-[#E2E8F0] shadow-card p-5 sm:p-6 space-y-3">
+        <a href="mailto:inquiries@megandgreg.us"
+           class="w-full inline-flex items-center justify-center px-5 py-3.5 min-h-[48px] rounded-2xl bg-[#0F203C] hover:bg-[#193057] text-white font-semibold text-[15px] transition-colors">
+          Email inquiries@megandgreg.us
+        </a>
+        <button type="button" id="copyEmailBtn"
+                class="w-full inline-flex items-center justify-center px-5 py-3 min-h-[44px] rounded-2xl bg-[#F5F7FA] hover:bg-[#E2E8F0]/70 text-[#0F203C] font-semibold text-sm transition-colors">
+          Copy Email
+        </button>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- Mobile Frosted-Glass Fixed Bottom Tab Bar (visible on < 768px) -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 z-50 frosted-bar border-t border-[#E2E8F0]" aria-label="Bottom Navigation">
+    <div class="grid grid-cols-4 h-16 max-w-md mx-auto">
+      <!-- Home Tab -->
+      <button type="button" data-tab="home" class="mobile-tab tab-trigger flex flex-col items-center justify-center gap-1 min-h-[48px] transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" />
+        </svg>
+        <span class="text-[11px] font-semibold">Home</span>
+      </button>
+
+      <!-- Presses Tab -->
+      <button type="button" data-tab="presses" class="mobile-tab tab-trigger flex flex-col items-center justify-center gap-1 min-h-[48px] transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6h9.75M10.5 6a1.5 1.5 0 11-3 0m3 0a1.5 1.5 0 10-3 0M3.75 6H7.5m3 12h9.75m-9.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-3.75 0H7.5m9-6h3.75m-3.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-9.75 0h9.75" />
+        </svg>
+        <span class="text-[11px] font-semibold">Presses</span>
+      </button>
+
+      <!-- Quality Tab -->
+      <button type="button" data-tab="quality" class="mobile-tab tab-trigger flex flex-col items-center justify-center gap-1 min-h-[48px] transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+        </svg>
+        <span class="text-[11px] font-semibold">Quality</span>
+      </button>
+
+      <!-- Contact Tab -->
+      <button type="button" data-tab="contact" class="mobile-tab tab-trigger flex flex-col items-center justify-center gap-1 min-h-[48px] transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
+        </svg>
+        <span class="text-[11px] font-semibold">Contact</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- In-App Document Preview Modal (Fallback when PDF files are not yet hosted locally) -->
+  <div id="docPreviewModal" class="hidden fixed inset-0 z-50 bg-[#0F203C]/45 backdrop-blur-sm p-4 sm:p-6 flex items-center justify-center" role="dialog" aria-modal="true" aria-labelledby="docPreviewTitle">
+    <div class="print-sheet bg-white rounded-[20px] border border-[#E2E8F0] shadow-xl w-full max-w-2xl max-h-[88vh] flex flex-col overflow-hidden">
+      <div class="no-print px-5 sm:px-6 py-4 border-b border-[#E2E8F0] flex items-center justify-between gap-3">
+        <h2 id="docPreviewTitle" class="text-base font-bold text-[#0F203C]">Document Preview</h2>
+        <div class="flex items-center gap-2">
+          <button type="button" id="printDocBtn"
+                  class="px-3.5 py-2 rounded-xl bg-[#C1122C] hover:bg-[#A00E24] text-white text-xs sm:text-sm font-semibold transition-colors">
+            Print / Save as PDF
+          </button>
+          <button type="button" id="closeDocModalBtn"
+                  class="px-3 py-2 rounded-xl bg-[#F5F7FA] hover:bg-[#E2E8F0] text-[#0F203C] text-xs sm:text-sm font-semibold transition-colors">
+            Close
+          </button>
+        </div>
+      </div>
+      <div id="docPreviewBody" class="p-6 sm:p-8 overflow-y-auto text-sm text-[#0F203C] leading-relaxed space-y-4">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Vanilla JS AJAX Form Integration (CDN, no bundler needed) -->
+  <script>
+    window.formspree = window.formspree || function () { (formspree.q = formspree.q || []).push(arguments); };
+    formspree('initForm', { formElement: '#quote-form', formId: 'xdezzboz' });
+  </script>
+  <script src="https://unpkg.com/@formspree/ajax@1" defer></script>
+
+  <!-- App Interactivity: Navigation, Quote Anchoring, Press Fit Sliders, Copy Email & PDF Fallback -->
+  <script>
+    (function () {
+      // -----------------------------------------------------------
+      // 1. Instant App View / Tab Switching
+      // -----------------------------------------------------------
+      const views = {
+        home: document.getElementById('view-home'),
+        presses: document.getElementById('view-presses'),
+        quality: document.getElementById('view-quality'),
+        contact: document.getElementById('view-contact'),
+      };
+
+      const desktopTabs = document.querySelectorAll('.desktop-tab');
+      const mobileTabs = document.querySelectorAll('.mobile-tab');
+      const allTriggers = document.querySelectorAll('.tab-trigger');
+
+      function setActiveTab(tabName, options) {
+        if (!views[tabName]) return;
+        const opts = options || {};
+
+        Object.keys(views).forEach(function (key) {
+          views[key].classList.toggle('active', key === tabName);
+        });
+
+        desktopTabs.forEach(function (btn) {
+          const isActive = btn.getAttribute('data-tab') === tabName;
+          btn.classList.toggle('text-[#C1122C]', isActive);
+          btn.classList.toggle('bg-[#F5F7FA]', isActive);
+          btn.classList.toggle('text-[#5D6E7E]', !isActive);
+          btn.classList.toggle('hover:text-[#0F203C]', !isActive);
+        });
+
+        mobileTabs.forEach(function (btn) {
+          const isActive = btn.getAttribute('data-tab') === tabName;
+          btn.classList.toggle('text-[#C1122C]', isActive);
+          btn.classList.toggle('text-[#5D6E7E]', !isActive);
+        });
+
+        if (!opts.skipScroll) {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      }
+
+      allTriggers.forEach(function (trigger) {
+        trigger.addEventListener('click', function () {
+          const targetTab = trigger.getAttribute('data-tab');
+          setActiveTab(targetTab);
+        });
+      });
+
+      // -----------------------------------------------------------
+      // 2. Anchor All "Request Quote" Actions to #quote-form-section
+      // -----------------------------------------------------------
+      const quoteFormSection = document.getElementById('quote-form-section');
+      const quoteNameInput = document.getElementById('quote-name');
+      const pressCapacitySelect = document.getElementById('quote-press-capacity');
+      const quoteJumpLinks = document.querySelectorAll('.quote-jump');
+
+      function openQuoteForm(preselectOption) {
+        setActiveTab('contact', { skipScroll: true });
+
+        if (preselectOption && pressCapacitySelect) {
+          pressCapacitySelect.value = preselectOption;
+        }
+
+        try {
+          if (window.history && window.history.replaceState) {
+            window.history.replaceState(null, '', '#quote-form-section');
+          } else {
+            window.location.hash = '#quote-form-section';
+          }
+        } catch (err) {
+          // Ignore history restrictions in sandboxed iframes
+        }
+
+        requestAnimationFrame(function () {
+          if (quoteFormSection) {
+            quoteFormSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+          setTimeout(function () {
+            if (quoteNameInput) {
+              quoteNameInput.focus({ preventScroll: true });
+            }
+          }, 260);
+        });
+      }
+
+      quoteJumpLinks.forEach(function (link) {
+        link.addEventListener('click', function (e) {
+          e.preventDefault();
+          const pressOption = link.getAttribute('data-press-option');
+          openQuoteForm(pressOption);
+        });
+      });
+
+      // Initialize default view (respect #quote-form-section hash on load)
+      if (window.location.hash === '#quote-form-section') {
+        openQuoteForm();
+      } else {
+        setActiveTab('home', { skipScroll: true });
+      }
+
+      // -----------------------------------------------------------
+      // 3. Press Fit Checker Sliders (123 to 400 US Tons, 0 to 1,162 g)
+      // -----------------------------------------------------------
+      const tonnageSlider = document.getElementById('tonnageSlider');
+      const shotSlider = document.getElementById('shotSlider');
+      const tonnageValue = document.getElementById('tonnageValue');
+      const shotValue = document.getElementById('shotValue');
+      const resetFitBtn = document.getElementById('resetFitBtn');
+      const matchCountText = document.getElementById('matchCountText');
+      const pressCards = Array.from(document.querySelectorAll('.press-card'));
+
+      function updatePressFit() {
+        const reqTonnage = parseInt(tonnageSlider.value, 10) || 123;
+        const reqShot = parseInt(shotSlider.value, 10) || 0;
+        const isFiltering = reqTonnage > 123 || reqShot > 0;
+
+        tonnageValue.textContent = reqTonnage > 123 ? reqTonnage + ' US tons' : '123 US tons (All)';
+        shotValue.textContent = reqShot > 0 ? reqShot.toLocaleString() + ' g' : '0 g (Any)';
+        resetFitBtn.classList.toggle('hidden', !isFiltering);
+
+        if (!isFiltering) {
+          pressCards.forEach(function (card) {
+            card.classList.remove('opacity-40', 'border-l-4', 'border-l-[#C1122C]');
+          });
+          matchCountText.textContent = 'Showing all 6 presses. Adjust sliders to filter by your part specs.';
+          matchCountText.className = 'text-sm font-medium text-[#5D6E7E] pt-3 border-t border-[#E2E8F0]';
+          return;
+        }
+
+        let matchCount = 0;
+
+        pressCards.forEach(function (card) {
+          const maxTonnage = parseInt(card.getAttribute('data-tonnage'), 10);
+          const maxShot = parseInt(card.getAttribute('data-shot'), 10);
+          const fits = maxTonnage >= reqTonnage && maxShot >= reqShot;
+
+          if (fits) {
+            card.classList.remove('opacity-40');
+            card.classList.add('border-l-4', 'border-l-[#C1122C]');
+            matchCount++;
+          } else {
+            card.classList.add('opacity-40');
+            card.classList.remove('border-l-4', 'border-l-[#C1122C]');
+          }
+        });
+
+        if (matchCount > 0) {
+          matchCountText.textContent = matchCount + ' of 6 presses match your minimum requirements.';
+          matchCountText.className = 'text-sm font-semibold text-[#0F203C] pt-3 border-t border-[#E2E8F0]';
+        } else {
+          matchCountText.textContent = 'No single press matches both limits. Submit a quote request to review options.';
+          matchCountText.className = 'text-sm font-semibold text-[#C1122C] pt-3 border-t border-[#E2E8F0]';
+        }
+      }
+
+      tonnageSlider.addEventListener('input', updatePressFit);
+      shotSlider.addEventListener('input', updatePressFit);
+
+      resetFitBtn.addEventListener('click', function () {
+        tonnageSlider.value = 123;
+        shotSlider.value = 0;
+        updatePressFit();
+      });
+
+      // -----------------------------------------------------------
+      // 4. One-Tap Copy Email Button (iframe-safe)
+      // -----------------------------------------------------------
+      const copyEmailBtn = document.getElementById('copyEmailBtn');
+      const emailAddress = 'inquiries@megandgreg.us';
+      let copyResetTimer = null;
+
+      copyEmailBtn.addEventListener('click', function () {
+        try {
+          const tempInput = document.createElement('textarea');
+          tempInput.value = emailAddress;
+          tempInput.setAttribute('readonly', '');
+          tempInput.style.position = 'fixed';
+          tempInput.style.opacity = '0';
+          document.body.appendChild(tempInput);
+          tempInput.select();
+          document.execCommand('copy');
+          document.body.removeChild(tempInput);
+
+          copyEmailBtn.textContent = 'Copied';
+          copyEmailBtn.classList.add('text-[#C1122C]');
+
+          if (copyResetTimer) clearTimeout(copyResetTimer);
+          copyResetTimer = setTimeout(function () {
+            copyEmailBtn.textContent = 'Copy Email';
+            copyEmailBtn.classList.remove('text-[#C1122C]');
+          }, 2000);
+        } catch (err) {
+          copyEmailBtn.textContent = emailAddress;
+        }
+      });
+
+      // -----------------------------------------------------------
+      // 5. Smart PDF Download with Local Preview Fallback Modal
+      // -----------------------------------------------------------
+      const docModal = document.getElementById('docPreviewModal');
+      const docTitle = document.getElementById('docPreviewTitle');
+      const docBody = document.getElementById('docPreviewBody');
+      const closeDocModalBtn = document.getElementById('closeDocModalBtn');
+      const printDocBtn = document.getElementById('printDocBtn');
+      const docLinks = document.querySelectorAll('.doc-download-link');
+
+      const docTemplates = {
+        capability: {
+          title: 'Synergy Manufacturing LLC Capability Statement',
+          html: [
+            '<div class="border-b border-[#E2E8F0] pb-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">',
+            '  <div>',
+            '    <h3 class="text-xl font-bold text-[#0F203C]">SYNERGY MANUFACTURING LLC</h3>',
+            '    <p class="text-xs font-semibold text-[#C1122C] tracking-wider uppercase mt-1">Capability Statement · Precision Plastic Injection Molding &amp; Light Assembly</p>',
+            '    <p class="text-xs text-[#5D6E7E] mt-2">4243 US Highway 23, Piketon, OH 45661 · (740) 253-4634 · inquiries@megandgreg.us</p>',
+            '  </div>',
+            '  <img src="./Synergy_Logo.jpg" alt="Synergy Manufacturing LLC" onerror="this.style.display=\'none\'" class="h-14 w-auto object-contain shrink-0">',
+            '</div>',
+            '<div>',
+            '  <h4 class="font-bold text-[#0F203C] mb-1">Company Overview</h4>',
+            '  <p class="text-[#5D6E7E]">Synergy Manufacturing LLC is an ISO 9001:2015 certified custom plastic injection molder and light assembly partner in Piketon, Ohio (Pike County). Operating six Milacron hybrid hydraulic and all-electric RoboShot presses from 123 to 400 US tons, Synergy delivers high-precision molded components for tier-two automotive platforms (Honda supply chain) and domestic defense, aerospace, and industrial supply chains.</p>',
+            '</div>',
+            '<div>',
+            '  <h4 class="font-bold text-[#0F203C] mb-1">Registration &amp; Quality Data</h4>',
+            '  <ul class="text-[#5D6E7E] space-y-1">',
+            '    <li><strong class="text-[#0F203C]">Quality Certification:</strong> ISO 9001:2015, EAGLE Registrations Inc. (ANAB Accredited), Cert. No. 4911 (Valid Feb 12, 2026 through Feb 11, 2029)</li>',
+            '    <li><strong class="text-[#0F203C]">Certified Scope:</strong> Plastic Injection Molding and Light Assembly</li>',
+            '    <li><strong class="text-[#0F203C]">Primary NAICS:</strong> 326199 All Other Plastics Product Manufacturing</li>',
+            '    <li><strong class="text-[#0F203C]">WOSB Strategic Partner:</strong> Meg and Greg Group LLC (Megan French, CEO) · CAGE: 23WQ7 · UEI: NHRHWGBQ2MV3</li>',
+            '  </ul>',
+            '</div>',
+            '<div>',
+            '  <h4 class="font-bold text-[#0F203C] mb-2">Milacron Press Fleet Summary</h4>',
+            '  <ul class="text-[#5D6E7E] space-y-1 text-xs">',
+            '    <li>125-1: Milacron Q-125 (2021) · 123 US Tons · 303 g shot · Robot take-out</li>',
+            '    <li>125-2: Milacron Q-125 (2021) · 123 US Tons · 303 g shot · Drop / Pit SP</li>',
+            '    <li>165-3: Milacron RoboShot All-Electric (2014) · 165 US Tons · 416 g shot · Robot take-out</li>',
+            '    <li>330-1: Milacron RoboShot All-Electric (2013) · 330 US Tons · 890 g shot · Robot take-out</li>',
+            '    <li>330-2: Milacron RoboShot All-Electric (2016) · 330 US Tons · 890 g shot · Robot take-out</li>',
+            '    <li>400: Milacron Q-400 (2022) · 400 US Tons · 1,162 g shot · Robot take-out</li>',
+            '  </ul>',
+            '</div>'
+          ].join('')
+        },
+        iso: {
+          title: 'ISO 9001:2015 Certificate of Registration',
+          html: [
+            '<div class="border border-[#E2E8F0] rounded-2xl p-6 text-center space-y-3">',
+            '  <p class="text-xs font-semibold tracking-widest uppercase text-[#5D6E7E]">EAGLE Registrations Inc. · ANAB Accredited</p>',
+            '  <h3 class="text-xl font-bold text-[#0F203C]">Certificate of Registration</h3>',
+            '  <p class="text-sm text-[#5D6E7E]">This is to certify that the Quality Management System of</p>',
+            '  <div class="py-2">',
+            '    <p class="text-lg font-bold text-[#0F203C]">Synergy Manufacturing LLC</p>',
+            '    <p class="text-sm text-[#5D6E7E]">4243 US Highway 23, Piketon, Ohio 45661 USA</p>',
+            '  </div>',
+            '  <p class="text-sm text-[#5D6E7E]">has been assessed by EAGLE Registrations Inc. and conforms to the following standard:</p>',
+            '  <p class="text-2xl font-bold text-[#C1122C]">ISO 9001:2015</p>',
+            '  <div class="pt-2">',
+            '    <p class="text-xs font-semibold uppercase tracking-wider text-[#5D6E7E]">Scope of Registration</p>',
+            '    <p class="text-sm font-semibold text-[#0F203C] mt-1">Plastic Injection Molding and Light Assembly</p>',
+            '  </div>',
+            '  <div class="pt-4 border-t border-[#E2E8F0] text-xs text-[#5D6E7E] space-y-1">',
+            '    <p><strong class="text-[#0F203C]">Certificate No.:</strong> 4911 (Recertified January 19, 2026)</p>',
+            '    <p><strong class="text-[#0F203C]">Effective Period:</strong> February 12, 2026 through February 11, 2029</p>',
+            '    <p>EAGLE Registrations Inc. · 220 E. Monument Avenue, Suite 510, Dayton, OH 45402</p>',
+            '  </div>',
+            '</div>'
+          ].join('')
+        }
+      };
+
+      function openDocModal(docType) {
+        const doc = docTemplates[docType];
+        if (!doc) return;
+        docTitle.textContent = doc.title;
+        docBody.innerHTML = doc.html;
+        docModal.classList.remove('hidden');
+      }
+
+      function closeDocModal() {
+        docModal.classList.add('hidden');
+      }
+
+      closeDocModalBtn.addEventListener('click', closeDocModal);
+      docModal.addEventListener('click', function (e) {
+        if (e.target === docModal) closeDocModal();
+      });
+      printDocBtn.addEventListener('click', function () {
+        window.print();
+      });
+
+      docLinks.forEach(function (link) {
+        link.addEventListener('click', function (e) {
+          const href = link.getAttribute('href');
+          const downloadName = link.getAttribute('download');
+          const docType = link.getAttribute('data-doc-type');
+
+          // If opened via file:// or sandboxed preview, show print-ready preview modal
+          if (window.location.protocol === 'file:' || window.location.protocol === 'about:' || window.location.protocol === 'blob:') {
+            e.preventDefault();
+            openDocModal(docType);
+            return;
+          }
+
+          e.preventDefault();
+          fetch(href, { method: 'HEAD' })
+            .then(function (res) {
+              if (res.ok) {
+                const tempLink = document.createElement('a');
+                tempLink.href = href;
+                tempLink.setAttribute('download', downloadName || '');
+                document.body.appendChild(tempLink);
+                tempLink.click();
+                document.body.removeChild(tempLink);
+              } else {
+                openDocModal(docType);
+              }
+            })
+            .catch(function () {
+              openDocModal(docType);
+            });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
